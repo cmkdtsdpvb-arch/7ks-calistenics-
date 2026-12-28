@@ -1,155 +1,1335 @@
-
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-PT">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Em Manutenção</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>7k's Calistenics</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font: Inter & Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    
+    <!-- FIREBASE SDKs (v10) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+        const firebaseConfig = {
+            apiKey: "AIzaSyB1DJnppzD75_6NwjutJNIIMeQEOWtSVXk",
+            authDomain: "kcalistenics.firebaseapp.com",
+            projectId: "kcalistenics",
+            storageBucket: "kcalistenics.firebasestorage.app",
+            messagingSenderId: "89019832269",
+            appId: "1:89019832269:web:1a8d29d7e774165076d684",
+            measurementId: "G-LSRPH78KGE"
+        };
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
 
-    body {
-      min-height: 100vh;
-      min-height: 100dvh;
-      background: radial-gradient(
-        ellipse at center,
-        #21112f 0%,
-        #0a0710 65%,
-        #000000 100%
-      );
-      color: #ffffff;
-      font-family: 'Montserrat', sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-    }
+        window.db = db;
+        window.firebaseTools = { doc, setDoc, getDoc, updateDoc, deleteDoc };
+        window.dispatchEvent(new Event('firebaseReady'));
+    </script>
 
-    .container {
-      max-width: 850px;
-      animation: aparecer 1.2s ease-out;
-    }
-
-    .simbolo {
-      color: #b478ff;
-      font-size: 42px;
-      margin-bottom: 32px;
-      text-shadow: 0 0 25px #9345ff80;
-    }
-
-    h1 {
-      font-size: clamp(30px, 6vw, 64px);
-      font-weight: 900;
-      line-height: 1.2;
-      letter-spacing: -1.5px;
-      text-transform: uppercase;
-    }
-
-    h1 span {
-      color: #b478ff;
-      text-shadow: 0 0 35px #8b3dff55;
-    }
-
-    .manutencao {
-      margin-top: 26px;
-      font-size: 14px;
-      color: #b1a2be;
-      letter-spacing: 1px;
-    }
-
-    .linha {
-      width: 70px;
-      height: 3px;
-      background: #ae71f9;
-      margin: 35px auto 0;
-      border-radius: 10px;
-      box-shadow: 0 0 18px #ae71f9;
-    }
-
-    .instagram {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 35px;
-      color: #c5b8d3;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
-      transition: color .3s, transform .3s;
-    }
-
-    .instagram:hover {
-      color: #b478ff;
-      transform: translateY(-3px);
-    }
-
-    .instagram svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    @keyframes aparecer {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .container { animation: none; }
-      .instagram { transition: none; }
-    }
-  </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0A0A0C',
+                            card: '#121216',
+                            purple: '#8B5CF6',
+                            purpleDark: '#6D28D9',
+                            purpleLight: '#A78BFA',
+                            textMuted: '#9CA3AF'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0A0C;
+            color: #FFFFFF;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .purple-glow {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.25);
+        }
+        .shield-glow {
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.3);
+        }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #0A0A0C; }
+        ::-webkit-scrollbar-thumb { background: #2D2D38; border-radius: 4px; }
+    </style>
 </head>
+<body class="font-sans antialiased bg-brand-black text-white min-h-screen pb-24 select-none">
 
-<body>
-  <main class="container">
-    <div class="simbolo" aria-hidden="true">✦</div>
+    <!-- MODAL DE ALERTA DE LEMBRETE -->
+    <div id="reminderAlertModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-brand-card border border-emerald-500 rounded-3xl p-6 w-full max-w-md shield-glow text-center space-y-4">
+            <div class="w-16 h-16 bg-emerald-500/20 border border-emerald-500 rounded-2xl flex items-center justify-center mx-auto text-emerald-400 text-2xl animate-bounce">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+                <span class="inline-block px-3 py-1 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 mb-2 uppercase tracking-wider">Lembrete de Foco</span>
+                <h3 class="font-display font-black text-xl text-white">Hora de Proteger a Mente!</h3>
+                <p class="text-xs text-brand-textMuted mt-2 leading-relaxed">
+                    Chegou o teu horário programado. Mantém-te firme no teu objetivo e regista mais um dia de superação!
+                </p>
+            </div>
+            <button type="button" onclick="closeReminderAlert()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl transition text-xs shadow-lg shadow-emerald-500/30">
+                Entendido, vou focar! 🔥
+            </button>
+        </div>
+    </div>
 
-    <h1>
-      NADA NEM NINGUÉM VAI ME
-      <span>COLOCAR PRA BAIXO!</span>
-    </h1>
+    <!-- MODAL DE AUTENTICAÇÃO -->
+    <div id="authModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="bg-brand-card border border-brand-purple/40 rounded-3xl p-6 w-full max-w-md purple-glow">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-brand-purple/20 border border-brand-purple rounded-2xl flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-dumbbell text-brand-purple text-2xl"></i>
+                </div>
+                <h2 class="text-2xl font-display font-black text-white">7K'S <span class="text-brand-purple">CALISTENICS</span></h2>
+                <p class="text-xs text-brand-textMuted mt-1">Criado por <a href="https://instagram.com/eufilipin7k" target="_blank" class="text-brand-purpleLight font-semibold underline hover:text-white transition">@eufilipin7k</a></p>
+            </div>
 
-    <p class="manutencao">
-      estamos em manutenção:/
-    </p>
+            <!-- ABAS LOGIN / CADASTRO -->
+            <div class="flex bg-black/50 p-1 rounded-xl mb-4 border border-white/5">
+                <button id="tabLoginBtn" type="button" onclick="switchAuthTab('login')" class="flex-1 py-2 text-xs font-bold rounded-lg bg-brand-purple text-white transition">Entrar</button>
+                <button id="tabRegisterBtn" type="button" onclick="switchAuthTab('register')" class="flex-1 py-2 text-xs font-bold rounded-lg text-brand-textMuted transition">Criar Conta</button>
+            </div>
 
-    <div class="linha"></div>
+            <!-- FORMULÁRIO DE LOGIN -->
+            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-[10px] font-semibold uppercase tracking-wider text-brand-textMuted mb-1">Apelido / Nome</label>
+                    <input type="text" id="loginUser" required placeholder="Digite o seu apelido" class="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-brand-purple transition text-sm">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-semibold uppercase tracking-wider text-brand-textMuted mb-1">Palavra-passe</label>
+                    <input type="password" id="loginPass" required placeholder="••••••••" class="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-brand-purple transition text-sm">
+                </div>
+                <button id="btnLoginSubmit" type="submit" class="w-full mt-2 bg-brand-purple hover:bg-brand-purpleDark active:scale-95 text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-brand-purple/30 text-sm">
+                    ENTRAR NA CONTA
+                </button>
+            </form>
 
-    <a
-      class="instagram"
-      href="https://www.instagram.com/eufilipin7k/"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Instagram @eufilipin7k"
-    >
-      <svg viewBox="0 0 24 24" fill="none"
-           stroke="currentColor" stroke-width="1.8"
-           stroke-linecap="round" stroke-linejoin="round"
-           aria-hidden="true">
-        <rect x="2" y="2" width="20" height="20"
-              rx="5" ry="5"/>
-        <circle cx="12" cy="12" r="4"/>
-        <circle cx="17.5" cy="6.5" r=".8"
-                fill="currentColor" stroke="none"/>
-      </svg>
-      @eufilipin7k
-    </a>
-  </main>
+            <!-- FORMULÁRIO DE CADASTRO -->
+            <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-3 hidden">
+                <div>
+                    <label class="block text-[10px] font-semibold uppercase tracking-wider text-brand-textMuted mb-1">Apelido / Nome</label>
+                    <input type="text" id="regNick" required placeholder="Ex: Filipin" class="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-gray-600 focus:outline-none focus:border-brand-purple transition text-sm">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-semibold uppercase tracking-wider text-brand-textMuted mb-1">Palavra-passe</label>
+                    <input type="password" id="regPass" required placeholder="Crie uma palavra-passe" class="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-gray-600 focus:outline-none focus:border-brand-purple transition text-sm">
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-[10px] font-semibold uppercase tracking-wider text-brand-textMuted mb-1">Idade</label>
+                        <input type="number" id="regAge" required placeholder="Ex: 22" class="w-full bg-black/60 border border-white/10 rounded-xl px-3 py-2.5 text-white placeholder-gray-600 focus:outline-none focus:border-brand-purple transition text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-semibold uppercase tracking-wider text-brand-textMuted mb-1">Peso (kg)</label>
+                        <input type="number" step="0.1" id="regWeight" required placeholder="Ex: 75" class="w-full bg-black/60 border border-white/10 rounded-xl px-3 py-2.5 text-white placeholder-gray-600 focus:outline-none focus:border-brand-purple transition text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-semibold uppercase tracking-wider text-brand-textMuted mb-1">Altura (cm)</label>
+                        <input type="number" id="regHeight" required placeholder="Ex: 178" class="w-full bg-black/60 border border-white/10 rounded-xl px-3 py-2.5 text-white placeholder-gray-600 focus:outline-none focus:border-brand-purple transition text-sm">
+                    </div>
+                </div>
+                <button id="btnRegSubmit" type="submit" class="w-full mt-2 bg-brand-purple hover:bg-brand-purpleDark active:scale-95 text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-brand-purple/30 text-sm">
+                    CRIAR CONTA NA NUVEM
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TUTORIAL / GUIA DE INTRODUÇÃO -->
+    <div id="tutorialModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-brand-card border border-brand-purple/60 rounded-3xl p-6 w-full max-w-md purple-glow space-y-4 text-center">
+            <div class="w-14 h-14 bg-brand-purple/20 border border-brand-purple rounded-2xl flex items-center justify-center mx-auto">
+                <i class="fa-solid fa-graduation-cap text-brand-purple text-2xl"></i>
+            </div>
+            <div>
+                <h3 id="tutorialTitle" class="font-display font-black text-xl text-white">Bem-vindo ao 7k's Calistenics!</h3>
+                <p id="tutorialText" class="text-xs text-brand-textMuted mt-2 leading-relaxed">
+                    Este aplicativo foi criado para gerir os seus treinos de calistenia em equipa, registar o seu progresso na nuvem e evoluir lado a lado.
+                </p>
+            </div>
+
+            <div class="flex justify-center gap-1.5 py-1" id="tutorialDots">
+                <span class="w-2 h-2 rounded-full bg-brand-purple"></span>
+                <span class="w-2 h-2 rounded-full bg-white/20"></span>
+                <span class="w-2 h-2 rounded-full bg-white/20"></span>
+            </div>
+
+            <div class="flex gap-2 pt-2">
+                <button id="tutorialNextBtn" onclick="nextTutorialStep()" class="w-full bg-brand-purple hover:bg-brand-purpleDark text-white font-bold py-3 rounded-xl transition text-xs shadow-lg shadow-brand-purple/30">
+                    Avançar →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL EXECUÇÃO -->
+    <div id="exerciseModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-brand-card border border-brand-purple/40 rounded-3xl p-5 w-full max-w-md purple-glow max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-3">
+                <h3 id="modalExerciseTitle" class="font-display font-extrabold text-lg text-white">Como Executar</h3>
+                <button type="button" onclick="closeExerciseModal()" class="w-8 h-8 rounded-full bg-black/50 border border-white/10 text-brand-textMuted hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="relative w-full aspect-video rounded-2xl overflow-hidden border border-white/10 bg-black mb-4">
+                <iframe id="modalVideoFrame" class="w-full h-full" src="" title="Vídeo de execução" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <div class="space-y-3">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-brand-purpleLight"><i class="fa-solid fa-list-check mr-1"></i> Passo a Passo Correto:</h4>
+                <ul id="modalStepsList" class="text-xs text-brand-textMuted space-y-2 list-disc pl-4"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- CABEÇALHO -->
+    <header class="sticky top-0 z-40 bg-brand-black/90 backdrop-blur-md border-b border-white/5 px-4 py-3">
+        <div class="max-w-md mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-purple/20 border border-brand-purple/50 flex items-center justify-center">
+                    <span class="font-display font-black text-brand-purple text-lg">7K</span>
+                </div>
+                <div>
+                    <h1 class="font-display font-extrabold text-base tracking-wide text-white leading-tight">7k’s CALISTENICS</h1>
+                    <p id="userWelcome" class="text-xs text-brand-textMuted">Bora treinar!</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button type="button" onclick="openTutorial()" class="text-xs bg-brand-purple/20 border border-brand-purple/40 text-brand-purpleLight font-bold px-2.5 py-1.5 rounded-lg hover:bg-brand-purple hover:text-white transition" title="Ver Guia">
+                    <i class="fa-solid fa-circle-question"></i> Guia
+                </button>
+                <a href="estudo.html" class="text-xs bg-brand-purple text-white font-bold px-3 py-1.5 rounded-lg shadow-md shadow-brand-purple/30 hover:bg-brand-purpleDark transition">
+                    Estudo
+                </a>
+                <button type="button" onclick="logout()" title="Sair da conta" class="text-xs bg-red-500/10 border border-red-500/20 px-2.5 py-1.5 rounded-lg text-red-400 hover:bg-red-500/20">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="max-w-md mx-auto px-4 pt-4">
+
+        <!-- ABA 1: TREINO PADRÃO -->
+        <section id="tabWorkout" class="space-y-4">
+            <div class="bg-brand-card border border-white/10 rounded-2xl p-4 relative overflow-hidden">
+                <div class="flex justify-between items-start mb-2">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-brand-purple/20 text-brand-purpleLight border border-brand-purple/30 mb-1">TREINO BASE</span>
+                        <h2 class="text-xl font-display font-extrabold text-white">Treino Completo Calistenia</h2>
+                    </div>
+                    <button type="button" onclick="resetWorkout()" class="text-brand-textMuted hover:text-red-400 text-xs flex items-center gap-1 bg-black/40 px-2.5 py-1.5 rounded-lg border border-white/5">
+                        <i class="fa-solid fa-rotate-right"></i> Reset
+                    </button>
+                </div>
+
+                <div class="mt-3">
+                    <div class="flex justify-between text-xs mb-1 font-semibold">
+                        <span class="text-brand-textMuted">Progresso do Treino</span>
+                        <span id="progressText" class="text-brand-purpleLight font-bold">0%</span>
+                    </div>
+                    <div class="w-full bg-black/60 rounded-full h-2.5 border border-white/5 p-0.5">
+                        <div id="progressBar" class="bg-gradient-to-r from-brand-purpleDark to-brand-purple h-1.5 rounded-full transition-all duration-300 w-0"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HIDRATAÇÃO -->
+            <div class="bg-brand-card border border-white/10 rounded-2xl p-4 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-500/40 flex items-center justify-center text-blue-400">
+                        <i class="fa-solid fa-glass-water text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-white">Hidratação</h3>
+                        <p class="text-xs text-brand-textMuted">Meta: Beba bastante água</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button type="button" onclick="addWater(-250)" class="w-8 h-8 rounded-lg bg-black/50 border border-white/10 flex items-center justify-center text-white active:scale-95 text-xs">-</button>
+                    <span id="waterCount" class="font-bold text-sm text-blue-400 min-w-[60px] text-center">0 ml</span>
+                    <button type="button" onclick="addWater(250)" class="w-8 h-8 rounded-lg bg-blue-600 border border-blue-500 flex items-center justify-center text-white active:scale-95 text-xs">+</button>
+                </div>
+            </div>
+
+            <!-- EXERCÍCIOS COMPLETOS -->
+            <div id="exerciseList" class="space-y-4"></div>
+
+            <div class="pt-2 pb-6">
+                <button type="button" onclick="finishWorkout()" class="w-full bg-gradient-to-r from-brand-purpleDark to-brand-purple hover:opacity-90 active:scale-95 text-white font-display font-bold py-4 rounded-2xl transition shadow-lg shadow-brand-purple/25 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-check-double text-lg"></i> FINALIZAR & SALVAR TREINO
+                </button>
+            </div>
+        </section>
+
+        <!-- ABA 2: ALONGAMENTO -->
+        <section id="tabStretching" class="space-y-4 hidden">
+            <div class="bg-brand-card border border-white/10 rounded-2xl p-4 relative overflow-hidden space-y-2">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">FLEXIBILIDADE</span>
+                <h2 class="text-xl font-display font-extrabold text-white">Alongamentos Eficazes</h2>
+                <p class="text-xs text-brand-textMuted leading-relaxed">
+                    Para melhorar a flexibilidade geral do corpo de forma segura, o ideal é focar nos principais grupos musculares. O segredo está em manter a respiração constante e nunca forçar a ponto de sentir dor aguda — o limite é um desconforto leve de alongamento.
+                </p>
+            </div>
+
+            <div id="stretchingList" class="space-y-4"></div>
+
+            <!-- DICAS IMPORTANTES -->
+            <div class="bg-brand-card border border-emerald-500/30 rounded-2xl p-4 space-y-3">
+                <h3 class="text-sm font-display font-bold text-emerald-400 flex items-center gap-2">
+                    <i class="fa-solid fa-lightbulb"></i> Dicas importantes para praticar:
+                </h3>
+                <ul class="text-xs text-brand-textMuted space-y-2 list-disc pl-4 leading-relaxed">
+                    <li><strong class="text-white">Aquecimento:</strong> Nunca faça alongamentos estáticos com os músculos totalmente frios. Faça uma caminhada leve ou movimente as articulações antes.</li>
+                    <li><strong class="text-white">Respiração:</strong> Respire de forma lenta e profunda. Exalar o ar ajuda o corpo a relaxar e aprofundar o alongamento.</li>
+                    <li><strong class="text-white">Constância:</strong> A flexibilidade evolui com a prática regular (2 a 3 vezes por semana já trazem ótimos resultados).</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ABA 3: FOCO / CONTROLO MENTAL -->
+        <section id="tabFocus" class="space-y-4 hidden">
+            <div class="bg-brand-card border border-emerald-500/30 rounded-2xl p-5 text-center space-y-4 shield-glow relative overflow-hidden">
+                <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/50 flex items-center justify-center mx-auto text-emerald-400 text-2xl">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 mb-2 uppercase tracking-wider">Mente Forte</span>
+                    <h2 class="text-xl font-display font-black text-white">Controlo & Foco Diário</h2>
+                    <p class="text-xs text-brand-textMuted mt-1">Domina a tua mente um dia de cada vez.</p>
+                </div>
+
+                <!-- CARD DE LEMBRETE POR ALERTA DO APP -->
+                <div class="bg-black/50 border border-emerald-500/20 rounded-xl p-3.5 text-left space-y-2">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-bell text-emerald-400 text-sm"></i>
+                            <span class="text-xs font-bold text-white">Alerta de Lembrete no App</span>
+                        </div>
+                        <button type="button" id="toggleReminderBtn" onclick="toggleReminder()" class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-white/10 text-brand-textMuted border border-white/10 transition">
+                            Desativado
+                        </button>
+                    </div>
+                    <div id="reminderTimeContainer" class="flex items-center justify-between pt-1 hidden">
+                        <span class="text-[11px] text-brand-textMuted">Horário do alerta:</span>
+                        <input type="time" id="reminderTimeInput" value="20:00" onchange="updateReminderTime()" class="bg-black border border-white/10 rounded-lg px-2 py-1 text-xs text-white focus:outline-none focus:border-emerald-400">
+                    </div>
+                </div>
+
+                <!-- CAMPO DE ANOTAÇÕES -->
+                <div class="text-left space-y-1">
+                    <label class="block text-[10px] font-semibold uppercase tracking-wider text-brand-textMuted">Pensamento ou Reflexão do Dia:</label>
+                    <textarea id="focusNoteInput" rows="3" placeholder="Escreve aqui como te sentes ou o que fizeste hoje para manter o foco..." class="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-emerald-500 transition resize-none"></textarea>
+                </div>
+
+                <!-- BOTÃO GRANDE "MAIS UM DIA" -->
+                <button type="button" onclick="recordFocusDay()" class="w-full py-5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 active:scale-95 text-white font-display font-black text-lg tracking-wider shadow-lg shadow-emerald-500/30 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-fire text-yellow-300"></i> MAIS UM DIA
+                </button>
+
+                <!-- BOTÃO DE ZERAR CONTAGEM -->
+                <button type="button" onclick="resetFocusData()" class="w-full py-2.5 rounded-xl bg-red-500/10 border border-red-500/30 hover:bg-red-500/20 active:scale-95 text-red-400 font-bold text-xs transition flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-rotate-right"></i> Zerar Contagem / Histórico
+                </button>
+            </div>
+
+            <!-- REGISTOS DE FOCO -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-display font-bold text-sm text-white">Histórico de Foco</h3>
+                    <span id="focusCountDisplay" class="text-xs font-semibold text-emerald-400">0 dias marcados</span>
+                </div>
+                <div id="focusHistoryList" class="space-y-2"></div>
+            </div>
+        </section>
+
+        <!-- ABA 4: PROGRESSO / HISTÓRICO / IA -->
+        <section id="tabProgress" class="space-y-4 hidden">
+            <div class="bg-brand-card border border-white/10 rounded-2xl p-4 relative overflow-hidden">
+                <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-purple/20 border border-brand-purple flex items-center justify-center text-brand-purple text-xl font-bold">
+                            <i class="fa-solid fa-user font-bold"></i>
+                        </div>
+                        <div>
+                            <h3 id="profileNameDisplay" class="font-display font-bold text-lg text-white">Atleta</h3>
+                            <p class="text-xs text-brand-textMuted">Desenvolvido por <a href="https://instagram.com/eufilipin7k" target="_blank" class="text-brand-purpleLight font-bold underline hover:text-white transition">@eufilipin7k</a></p>
+                        </div>
+                    </div>
+                    <!-- BOTÕES DE PERFIL (EDITAR E EXCLUIR CONTA) -->
+                    <div class="flex items-center space-x-2">
+                        <button type="button" onclick="editProfile()" class="text-xs bg-brand-purple/20 border border-brand-purple/40 text-brand-purpleLight font-bold px-3 py-1.5 rounded-xl hover:bg-brand-purple hover:text-white transition flex items-center gap-1.5" title="Editar Perfil">
+                            <i class="fa-solid fa-pen-to-square"></i> Editar
+                        </button>
+                        <button type="button" onclick="deleteAccount()" class="text-xs bg-red-500/20 border border-red-500/40 text-red-400 font-bold px-3 py-1.5 rounded-xl hover:bg-red-500 hover:text-white transition flex items-center gap-1.5" title="Excluir Conta">
+                            <i class="fa-solid fa-user-xmark"></i> Excluir
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-4 gap-2 text-center mb-4">
+                    <div class="bg-black/40 border border-white/5 p-2 rounded-xl">
+                        <span class="block text-[9px] text-brand-textMuted font-bold uppercase">Idade</span>
+                        <span id="profileAgeDisplay" class="text-sm font-bold text-white">-- anos</span>
+                    </div>
+                    <div class="bg-black/40 border border-white/5 p-2 rounded-xl">
+                        <span class="block text-[9px] text-brand-textMuted font-bold uppercase">Peso</span>
+                        <span id="profileWeightDisplay" class="text-sm font-bold text-white">-- kg</span>
+                    </div>
+                    <div class="bg-black/40 border border-white/5 p-2 rounded-xl">
+                        <span class="block text-[9px] text-brand-textMuted font-bold uppercase">Altura</span>
+                        <span id="profileHeightDisplay" class="text-sm font-bold text-white">-- cm</span>
+                    </div>
+                    <div class="bg-black/40 border border-white/5 p-2 rounded-xl">
+                        <span class="block text-[9px] text-brand-textMuted font-bold uppercase">IMC</span>
+                        <span id="profileImcDisplay" class="text-sm font-bold text-brand-purpleLight">--</span>
+                    </div>
+                </div>
+
+                <!-- BOTÃO DE IA PARA GERAR TREINO -->
+                <button type="button" onclick="generateAITraining()" class="w-full bg-gradient-to-r from-blue-600 to-brand-purple hover:opacity-90 active:scale-95 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-purple-500/20 text-xs flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-sm"></i> GERAR TREINO PERSONALIZADO COM IA
+                </button>
+            </div>
+
+            <!-- CARD ONDE APARECE O TREINO DA IA -->
+            <div id="aiWorkoutContainer" class="bg-brand-card border border-brand-purple/40 rounded-2xl p-4 hidden space-y-2">
+                <div class="flex justify-between items-center border-b border-white/10 pb-2">
+                    <h4 class="font-display font-bold text-sm text-brand-purpleLight"><i class="fa-solid fa-robot mr-1"></i> O seu Treino Gerado por IA</h4>
+                    <button onclick="document.getElementById('aiWorkoutContainer').classList.add('hidden')" class="text-xs text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div id="aiWorkoutContent" class="text-xs text-gray-300 whitespace-pre-line leading-relaxed pt-1">
+                    A analisar dados biométricos...
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-base text-white">Histórico de Treinos</h3>
+                <span id="historyCount" class="text-xs text-brand-textMuted">0 treinos salvos</span>
+            </div>
+
+            <div id="historyList" class="space-y-3"></div>
+        </section>
+
+    </main>
+
+    <!-- CRONÔMETRO DE DESCANSO -->
+    <div id="timerContainer" class="fixed bottom-20 left-1/2 -translate-x-1/2 bg-brand-card border border-brand-purple/60 px-5 py-3 rounded-2xl purple-glow flex items-center space-x-4 z-40 hidden">
+        <div class="w-8 h-8 rounded-full bg-brand-purple/20 flex items-center justify-center text-brand-purple text-sm animate-pulse">
+            <i class="fa-solid fa-stopwatch"></i>
+        </div>
+        <div>
+            <p class="text-[10px] text-brand-textMuted uppercase font-semibold">Descanso Restante</p>
+            <span id="timerDisplay" class="font-display font-black text-lg text-white">01:00</span>
+        </div>
+        <button type="button" onclick="skipTimer()" class="text-xs bg-white/10 hover:bg-white/20 text-white px-2.5 py-1.5 rounded-lg border border-white/10">
+            Pular
+        </button>
+    </div>
+
+    <!-- NAVEGAÇÃO INFERIOR -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-brand-black/95 backdrop-blur-lg border-t border-white/10 px-4 py-3 z-40">
+        <div class="max-w-md mx-auto flex justify-around">
+            <button type="button" onclick="switchTab('workout')" id="navWorkout" class="flex flex-col items-center space-y-1 text-brand-purple">
+                <i class="fa-solid fa-dumbbell text-base"></i>
+                <span class="text-[10px] font-bold">Treino</span>
+            </button>
+            <button type="button" onclick="switchTab('stretching')" id="navStretching" class="flex flex-col items-center space-y-1 text-brand-textMuted">
+                <i class="fa-solid fa-child-reaching text-base"></i>
+                <span class="text-[10px] font-bold">Alongamento</span>
+            </button>
+            <button type="button" onclick="switchTab('focus')" id="navFocus" class="flex flex-col items-center space-y-1 text-brand-textMuted">
+                <i class="fa-solid fa-shield-halved text-base"></i>
+                <span class="text-[10px] font-bold">Foco</span>
+            </button>
+            <button type="button" onclick="switchTab('progress')" id="navProgress" class="flex flex-col items-center space-y-1 text-brand-textMuted">
+                <i class="fa-solid fa-chart-line text-base"></i>
+                <span class="text-[10px] font-bold">Progresso</span>
+            </button>
+        </div>
+    </nav>
+
+    <audio id="beepSound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
+
+    <script>
+        var exercises = [
+            { id: 'flexoes', name: 'Flexões', meta: '5×10 (50 repetições)', sets: 5, targets: 'Peitoral, tríceps, ombros e core.', img: 'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?q=80&w=600&auto=format&fit=crop', videoUrl: 'https://www.youtube.com/embed/iod3sACpL4w', steps: ['Mãos na largura dos ombros.', 'Corpo reto.', 'Desça até quase tocar o chão.', 'Empurre de volta.'] },
+            { id: 'barra_fixa', name: 'Barra Fixa', meta: '5×5 (25 repetições)', sets: 5, targets: 'Costas, bíceps e antebraços.', img: 'https://images.unsplash.com/photo-1598971457999-ca4ef48a9a71?q=80&w=600&auto=format&fit=crop', videoUrl: 'https://www.youtube.com/embed/eGo4IYlbE5g', steps: ['Pegada pronada.', 'Puxe até passar o queixo.', 'Desça devagar.'] },
+            { id: 'barra_australiana', name: 'Barra Australiana', meta: '5×5 (25 repetições)', sets: 5, targets: 'Costas médias e bíceps.', img: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=600&auto=format&fit=crop', videoUrl: 'https://www.youtube.com/embed/G2eJ-A_xPUI', steps: ['Corpo inclinado.', 'Puxe o peito à barra.', 'Retorne devagar.'] },
+            { id: 'abdominal_supra', name: 'Abdominal Supra', meta: '5×20 (100 repetições)', sets: 5, targets: 'Região superior do reto abdominal.', img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=600&auto=format&fit=crop', videoUrl: 'https://www.youtube.com/embed/4WUGKK3EvIE', steps: ['Deite-se de costas no colchonete.', 'Mantenha as pernas flexionadas e elevadas a 90 graus no ar.', 'Coloque as mãos ao lado da cabeça.', 'Flexione a parte superior do tronco aproximando os cotovelos dos joelhos e contraindo o abdômen.'] },
+            { id: 'abdominal_infra', name: 'Abdominal Infra', meta: '5×20 (100 repetições)', sets: 5, targets: 'Região inferior do reto abdominal e flexores do quadril.', img: 'https://images.unsplash.com/photo-1566241142559-40e1dab266c6?q=80&w=600&auto=format&fit=crop', videoUrl: 'https://www.youtube.com/embed/4WUGKK3EvIE', steps: ['Deite-se de costas com os braços estendidos e mãos apoiadas no chão ao lado do corpo.', 'Estenda as pernas perto do chão na posição inicial.', 'Eleve as pernas flexionando os joelhos e trazendo o quadril levemente para cima no final.', 'Retorne controlando até quase encostar os pés no chão.'] },
+            { id: 'canoinha', name: 'Canoinha (Hollow Hold)', meta: 'Máximo tempo possível', sets: 5, targets: 'Fortalecimento isométrico do core completo.', img: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=600&auto=format&fit=crop', videoUrl: 'https://www.youtube.com/embed/4WUGKK3EvIE', steps: ['Deite-se de costas no colchonete.', 'Mantenha a lombar completamente colada no chão.', 'Eleve as pernas estendidas a poucos centímetros do chão.', 'Eleve os ombros do chão e estenda os braços para a frente ou ao lado do corpo, segurando a posição em isometria.'] },
+            { id: 'prancha', name: 'Prancha', meta: '3 a 5 séries de 30–60s', sets: 5, targets: 'Core completo.', img: 'https://images.unsplash.com/photo-1566241142559-40e1dab266c6?q=80&w=600&auto=format&fit=crop', videoUrl: 'https://www.youtube.com/embed/pSHjTRCQxIw', steps: ['Apoie antebraços.', 'Mantenha o corpo alinhado.'] },
+            { id: 'agachamentos', name: 'Agachamentos', meta: '5×10 (50 repetições)', sets: 5, targets: 'Pernas e glúteos.', img: 'https://images.unsplash.com/photo-1574680096145-d05b474e2155?q=80&w=600&auto=format&fit=crop', videoUrl: 'https://www.youtube.com/embed/aclHkVaku9U', steps: ['Pés na largura dos ombros.', 'Agache até 90 graus.', 'Suba firme.'] },
+            { id: 'calcanhar', name: 'Levantamento de Calcanhar', meta: '5×10 (50 repetições)', sets: 5, targets: 'Panturrilhas.', img: 'https://images.unsplash.com/photo-1434682881908-b43d0467b798?q=80&w=600&auto=format&fit=crop', videoUrl: 'https://www.youtube.com/embed/gwLzBJYoWlI', steps: ['Suba na ponta dos pés.', 'Segure 1s no topo e desça.'] },
+            { id: 'elevacao_lateral', name: 'Elevação Lateral', meta: '5×5 (25 repetições)', sets: 5, targets: 'Ombros.', img: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=600&auto=format&fit=crop', videoUrl: 'https://www.youtube.com/embed/3VcKaXpzqRo', steps: ['Eleve os braços até à altura dos ombros.', 'Desça controlando.'] }
+        ];
+
+        var stretching = [
+            { 
+                id: 'along_posterior', 
+                name: '1. Alongamento de Posterior de Coxa', 
+                duration: '20 a 30 segundos', 
+                targets: 'Músculos posteriores da coxa (isquiotibiais) e lombar.', 
+                img: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=600&auto=format&fit=crop', 
+                videoUrl: 'https://www.youtube.com/embed/G2eJ-A_xPUI', 
+                steps: ['Sente-se no chão com as pernas estendidas à sua frente.', 'Incline o tronco para a frente a partir dos quadris (mantendo a coluna o mais reta possível) e tente alcançar os pés ou os tornozelos.'] 
+            },
+            { 
+                id: 'along_quadriceps', 
+                name: '2. Alongamento de Quadríceps', 
+                duration: '20 a 30 seg por perna', 
+                targets: 'Parte da frente da coxa (quadríceps) e flexores do quadril.', 
+                img: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=600&auto=format&fit=crop', 
+                videoUrl: 'https://www.youtube.com/embed/aclHkVaku9U', 
+                steps: ['Fique em pé (apoiando-se em uma parede se precisar de equilíbrio).', 'Dobre um joelho, levando o calcanhar em direção aos glúteos, e segure o pé com a mão do mesmo lado.', 'Mantenha os joelhos alinhados lado a lado.'] 
+            },
+            { 
+                id: 'along_quadril', 
+                name: '3. Flexor do Quadril (Posição de Afundo)', 
+                duration: '20 a 30 seg de cada lado', 
+                targets: 'Flexores do quadril e psoas (ótimo para quem passa muito tempo sentado).', 
+                img: 'https://images.unsplash.com/photo-1574680096145-d05b474e2155?q=80&w=600&auto=format&fit=crop', 
+                videoUrl: 'https://www.youtube.com/embed/iod3sACpL4w', 
+                steps: ['Dê um passo grande para a frente, flexionando o joelho da frente a 90 graus.', 'O joelho de trás apoia suavemente no chão.', 'Empurre o quadril levemente para a frente e para baixo.'] 
+            },
+            { 
+                id: 'along_peito', 
+                name: '4. Peitoral e Ombros (Entrelaçar)', 
+                duration: '20 segundos', 
+                targets: 'Peitoral, parte anterior dos ombros e melhora da postura.', 
+                img: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=600&auto=format&fit=crop', 
+                videoUrl: 'https://www.youtube.com/embed/3VcKaXpzqRo', 
+                steps: ['Em pé ou sentado, entrelace os dedos das mãos atrás das costas.', 'Estenda os braços para trás e afaste levemente as mãos dos glúteos, abrindo o peito.'] 
+            },
+            { 
+                id: 'along_panturrilha', 
+                name: '5. Alongamento de Panturrilhas', 
+                duration: '20 a 30 seg por perna', 
+                targets: 'Músculos da panturrilha e tendão de Aquiles.', 
+                img: 'https://images.unsplash.com/photo-1434682881908-b43d0467b798?q=80&w=600&auto=format&fit=crop', 
+                videoUrl: 'https://www.youtube.com/embed/gwLzBJYoWlI', 
+                steps: ['Fique de frente para uma parede e apoie as mãos nela.', 'Dê um passo para trás com uma das pernas, mantendo o calcanhar firmemente no chão e a perna estendida.', 'Flexione o joelho da perna da frente.'] 
+            }
+        ];
+
+        var currentUser = null;
+        var userProfile = null;
+        var completedSets = {};
+        var waterMl = 0;
+        var workoutHistory = [];
+        var focusHistory = [];
+
+        var reminderActive = false;
+        var reminderTime = "20:00";
+        var reminderCheckInterval = null;
+
+        var timerInterval = null;
+        var timerTimeLeft = 60;
+
+        var currentTutorialStep = 0;
+        var tutorialSteps = [
+            {
+                title: "Bem-vindo ao 7k's Calistenics!",
+                text: "Este aplicativo foi criado para gerir os seus treinos de calistenia em equipa, registar o seu progresso na nuvem e evoluir lado a lado."
+            },
+            {
+                title: "Como funcionam os Treinos",
+                text: "Na aba 'Treino', clique nas séries (S1, S2...) à medida que as concluir. Cada check ativa automaticamente um cronómetro inteligente de descanso de 1 minuto!"
+            },
+            {
+                title: "Área de Foco e IA",
+                text: "Use a aba 'Foco' para registar cada dia de superação pessoal e ativar lembretes internos no app. Use a aba 'Progresso' para ver o histórico ou gerar treinos com IA."
+            }
+        ];
+
+        window.addEventListener('firebaseReady', function() {
+            var activeUser = localStorage.getItem('7ks_firebase_active_user');
+            if (activeUser) {
+                currentUser = activeUser;
+                loadFromCloud();
+            } else {
+                document.getElementById('authModal').classList.remove('hidden');
+            }
+            renderExercises();
+            renderStretching();
+            initReminderSystem();
+        });
+
+        function switchAuthTab(tab) {
+            var loginForm = document.getElementById('loginForm');
+            var regForm = document.getElementById('registerForm');
+            var loginBtn = document.getElementById('tabLoginBtn');
+            var regBtn = document.getElementById('tabRegisterBtn');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                loginBtn.className = "flex-1 py-2 text-xs font-bold rounded-lg bg-brand-purple text-white transition";
+                regBtn.className = "flex-1 py-2 text-xs font-bold rounded-lg text-brand-textMuted transition";
+            } else {
+                loginForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                loginBtn.className = "flex-1 py-2 text-xs font-bold rounded-lg text-brand-textMuted transition";
+                regBtn.className = "flex-1 py-2 text-xs font-bold rounded-lg bg-brand-purple text-white transition";
+            }
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            var nick = document.getElementById('regNick').value.trim().toLowerCase();
+            var pass = document.getElementById('regPass').value;
+            var age = parseInt(document.getElementById('regAge').value);
+            var weight = parseFloat(document.getElementById('regWeight').value);
+            var height = parseInt(document.getElementById('regHeight').value);
+
+            try {
+                const docRef = window.firebaseTools.doc(window.db, "usuarios", nick);
+                const docSnap = await window.firebaseTools.getDoc(docRef);
+
+                if (docSnap.exists()) {
+                    alert("Este apelido já está em uso! Escolha outro.");
+                    return;
+                }
+
+                await window.firebaseTools.setDoc(docRef, {
+                    password: pass,
+                    profile: { nickname: nick, age: age, weight: weight, height: height },
+                    completedSets: {},
+                    waterMl: 0,
+                    history: [],
+                    focusHistory: [],
+                    reminderActive: false,
+                    reminderTime: "20:00"
+                });
+
+                currentUser = nick;
+                localStorage.setItem('7ks_firebase_active_user', currentUser);
+                document.getElementById('authModal').classList.add('hidden');
+                loadFromCloud();
+                openTutorial();
+            } catch (err) {
+                alert("Erro ao criar conta: " + err.message);
+            }
+        }
+
+        function openTutorial() {
+            currentTutorialStep = 0;
+            showTutorialStep();
+            document.getElementById('tutorialModal').classList.remove('hidden');
+        }
+
+        function nextTutorialStep() {
+            currentTutorialStep++;
+            if (currentTutorialStep < tutorialSteps.length) {
+                showTutorialStep();
+            } else {
+                document.getElementById('tutorialModal').classList.add('hidden');
+            }
+        }
+
+        function showTutorialStep() {
+            const step = tutorialSteps[currentTutorialStep];
+            document.getElementById('tutorialTitle').textContent = step.title;
+            document.getElementById('tutorialText').textContent = step.text;
+            
+            const dots = document.getElementById('tutorialDots').children;
+            for(let i = 0; i < dots.length; i++) {
+                dots[i].className = i === currentTutorialStep ? "w-2 h-2 rounded-full bg-brand-purple" : "w-2 h-2 rounded-full bg-white/20";
+            }
+
+            if (currentTutorialStep === tutorialSteps.length - 1) {
+                document.getElementById('tutorialNextBtn').textContent = "Começar a Treinar 🚀";
+            } else {
+                document.getElementById('tutorialNextBtn').textContent = "Avançar →";
+            }
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            var nick = document.getElementById('loginUser').value.trim().toLowerCase();
+            var pass = document.getElementById('loginPass').value;
+
+            try {
+                const docRef = window.firebaseTools.doc(window.db, "usuarios", nick);
+                const docSnap = await window.firebaseTools.getDoc(docRef);
+
+                if (!docSnap.exists()) {
+                    alert("Conta não encontrada! Mude para a aba 'Criar Conta' primeiro.");
+                    return;
+                }
+
+                var userData = docSnap.data();
+                if (userData.password !== pass) {
+                    alert("Palavra-passe incorreta!");
+                    return;
+                }
+
+                currentUser = nick;
+                localStorage.setItem('7ks_firebase_active_user', currentUser);
+                document.getElementById('authModal').classList.add('hidden');
+                loadFromCloud();
+            } catch (err) {
+                alert("Erro ao ligar: " + err.message);
+            }
+        }
+
+        async function loadFromCloud() {
+            if (!currentUser) return;
+            try {
+                const docRef = window.firebaseTools.doc(window.db, "usuarios", currentUser);
+                const docSnap = await window.firebaseTools.getDoc(docRef);
+
+                if (docSnap.exists()) {
+                    var userData = docSnap.data();
+                    userProfile = userData.profile || {};
+                    if (!userProfile.age) userProfile.age = 25;
+                    
+                    completedSets = userData.completedSets || {};
+                    waterMl = userData.waterMl || 0;
+                    workoutHistory = userData.history || [];
+                    focusHistory = userData.focusHistory || [];
+                    
+                    reminderActive = userData.reminderActive || false;
+                    reminderTime = userData.reminderTime || "20:00";
+
+                    updateProfileDisplay();
+                    renderExercises();
+                    renderStretching();
+                    updateProgress();
+                    updateWaterDisplay();
+                    renderHistory();
+                    renderFocusHistory();
+                    updateReminderUI();
+                }
+            } catch (e) {}
+        }
+
+        async function syncDataToCloud() {
+            if (!currentUser) return;
+            try {
+                const docRef = window.firebaseTools.doc(window.db, "usuarios", currentUser);
+                await window.firebaseTools.updateDoc(docRef, {
+                    profile: userProfile,
+                    completedSets: completedSets,
+                    waterMl: waterMl,
+                    history: workoutHistory,
+                    focusHistory: focusHistory,
+                    reminderActive: reminderActive,
+                    reminderTime: reminderTime
+                });
+            } catch (e) {}
+        }
+
+        async function editProfile() {
+            if (!userProfile) return;
+            var newAge = prompt("Atualize a sua idade:", userProfile.age || 25);
+            if (newAge === null) return;
+            var newWeight = prompt("Atualize o seu peso (kg):", userProfile.weight || 75);
+            if (newWeight === null) return;
+            var newHeight = prompt("Atualize a sua altura (cm):", userProfile.height || 175);
+            if (newHeight === null) return;
+
+            userProfile.age = parseInt(newAge) || userProfile.age;
+            userProfile.weight = parseFloat(newWeight) || userProfile.weight;
+            userProfile.height = parseInt(newHeight) || userProfile.height;
+
+            updateProfileDisplay();
+            await syncDataToCloud();
+            alert("Perfil atualizado com sucesso!");
+        }
+
+        async function deleteAccount() {
+            if (!currentUser) return;
+            var confirmDelete = confirm("Tem a certeza absoluta de que deseja excluir a sua conta e todos os dados salvos na nuvem? Esta ação é irreversível!");
+            if (!confirmDelete) return;
+
+            var passConfirm = prompt("Digite a sua palavra-passe para confirmar a exclusão:");
+            if (passConfirm === null) return;
+
+            try {
+                const docRef = window.firebaseTools.doc(window.db, "usuarios", currentUser);
+                const docSnap = await window.firebaseTools.getDoc(docRef);
+
+                if (docSnap.exists()) {
+                    var userData = docSnap.data();
+                    if (userData.password !== passConfirm) {
+                        alert("Palavra-passe incorreta! Exclusão cancelada.");
+                        return;
+                    }
+                }
+
+                await window.firebaseTools.deleteDoc(docRef);
+                localStorage.removeItem('7ks_firebase_active_user');
+                alert("Conta excluída com sucesso!");
+                location.reload();
+            } catch (err) {
+                alert("Erro ao excluir conta: " + err.message);
+            }
+        }
+
+        function toggleReminder() {
+            reminderActive = !reminderActive;
+            updateReminderUI();
+            syncDataToCloud();
+            
+            if (reminderActive) {
+                alert("🔔 Alerta de lembrete ativado com sucesso! O app irá avisar-te no horário definido.");
+            }
+        }
+
+        function updateReminderTime() {
+            var timeInput = document.getElementById('reminderTimeInput');
+            if (timeInput && timeInput.value) {
+                reminderTime = timeInput.value;
+                syncDataToCloud();
+            }
+        }
+
+        function updateReminderUI() {
+            var btn = document.getElementById('toggleReminderBtn');
+            var container = document.getElementById('reminderTimeContainer');
+            var timeInput = document.getElementById('reminderTimeInput');
+
+            if (!btn || !container) return;
+
+            if (reminderActive) {
+                btn.textContent = "Ativado 🔔";
+                btn.className = "text-[10px] font-bold px-2.5 py-1 rounded-lg bg-emerald-500 text-white border border-emerald-400 shadow-md shadow-emerald-500/20 transition";
+                container.classList.remove('hidden');
+                if (timeInput) timeInput.value = reminderTime;
+            } else {
+                btn.textContent = "Desativado";
+                btn.className = "text-[10px] font-bold px-2.5 py-1 rounded-lg bg-white/10 text-brand-textMuted border border-white/10 transition";
+                container.classList.add('hidden');
+            }
+        }
+
+        function initReminderSystem() {
+            if (reminderCheckInterval) clearInterval(reminderCheckInterval);
+
+            reminderCheckInterval = setInterval(function() {
+                if (!reminderActive) return;
+
+                var now = new Date();
+                var currentHM = String(now.getHours()).padStart(2, '0') + ":" + String(now.getMinutes()).padStart(2, '0');
+
+                if (currentHM === reminderTime && now.getSeconds() === 0) {
+                    triggerReminderAlert();
+                }
+            }, 1000);
+        }
+
+        function triggerReminderAlert() {
+            document.getElementById('reminderAlertModal').classList.remove('hidden');
+            document.getElementById('beepSound').play().catch(function(){});
+        }
+
+        function closeReminderAlert() {
+            document.getElementById('reminderAlertModal').classList.add('hidden');
+        }
+
+        function recordFocusDay() {
+            var noteInput = document.getElementById('focusNoteInput');
+            var noteText = noteInput.value.trim();
+
+            var now = new Date();
+            var dateStr = now.toLocaleDateString('pt-PT', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            var timeStr = now.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+
+            var focusItem = {
+                id: Date.now(),
+                date: dateStr,
+                time: timeStr,
+                note: noteText
+            };
+
+            focusHistory.unshift(focusItem);
+            noteInput.value = '';
+
+            renderFocusHistory();
+            syncDataToCloud();
+            alert("🔥 Mais um dia vitorioso registado na nuvem! Continua firme.");
+        }
+
+        function resetFocusData() {
+            if (confirm("Tens a certeza que pretendes zerar todo o histórico e contagem da aba Foco?")) {
+                focusHistory = [];
+                renderFocusHistory();
+                syncDataToCloud();
+            }
+        }
+
+        function renderFocusHistory() {
+            var container = document.getElementById('focusHistoryList');
+            document.getElementById('focusCountDisplay').textContent = `${focusHistory.length} dias salvos`;
+
+            if (focusHistory.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-brand-card border border-white/5 rounded-2xl p-5 text-center text-brand-textMuted">
+                        <i class="fa-solid fa-shield text-2xl mb-2 text-emerald-400"></i>
+                        <p class="text-xs">Nenhum dia registado ainda. Clica em "MAIS UM DIA" para guardar o teu progresso!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '';
+            focusHistory.forEach(function(item) {
+                var card = document.createElement('div');
+                card.className = "bg-brand-card border border-emerald-500/20 rounded-2xl p-3.5 space-y-2";
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span class="text-xs font-bold text-emerald-400">${item.date}</span>
+                            <span class="text-[10px] text-brand-textMuted">${item.time}</span>
+                        </div>
+                        <button type="button" onclick="deleteFocusItem(${item.id})" class="text-brand-textMuted hover:text-red-400 text-xs" title="Apagar">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                    ${item.note ? `
+                        <p class="text-xs text-gray-300 leading-relaxed bg-black/40 p-2 rounded-xl border border-white/5">
+                            <i class="fa-solid fa-quote-left text-[10px] text-emerald-400 mr-1"></i> ${item.note}
+                        </p>
+                    ` : '<p class="text-[11px] text-brand-textMuted italic">Sem anotações para este dia.</p>'}
+                    <button type="button" onclick="editFocusNote(${item.id})" class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-pen"></i> ${item.note ? 'Editar Anotação' : '+ Adicionar Anotação'}
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function editFocusNote(id) {
+            var item = focusHistory.find(h => h.id === id);
+            if (!item) return;
+
+            var newNote = prompt("Edita a tua reflexão para este dia:", item.note || "");
+            if (newNote !== null) {
+                item.note = newNote.trim();
+                renderFocusHistory();
+                syncDataToCloud();
+            }
+        }
+
+        function deleteFocusItem(id) {
+            if (confirm("Apagar este registo de dia?")) {
+                focusHistory = focusHistory.filter(h => h.id !== id);
+                renderFocusHistory();
+                syncDataToCloud();
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('7ks_firebase_active_user');
+            location.reload();
+        }
+
+        function updateProfileDisplay() {
+            if (!userProfile) return;
+            document.getElementById('userWelcome').textContent = `Bora treinar, ${userProfile.nickname}!`;
+            document.getElementById('profileNameDisplay').textContent = userProfile.nickname;
+            document.getElementById('profileAgeDisplay').textContent = `${userProfile.age || 25} anos`;
+            document.getElementById('profileWeightDisplay').textContent = `${userProfile.weight} kg`;
+            document.getElementById('profileHeightDisplay').textContent = `${userProfile.height} cm`;
+
+            if (userProfile.weight && userProfile.height) {
+                var heightM = userProfile.height / 100;
+                var imc = (userProfile.weight / (heightM * heightM)).toFixed(1);
+                document.getElementById('profileImcDisplay').textContent = imc;
+            }
+        }
+
+        function generateAITraining() {
+            if (!userProfile) return;
+            const container = document.getElementById('aiWorkoutContainer');
+            const content = document.getElementById('aiWorkoutContent');
+            
+            container.classList.remove('hidden');
+            content.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> A analisar dados biométricos...';
+
+            setTimeout(() => {
+                const peso = userProfile.weight;
+                const idade = userProfile.age || 25;
+                const altura = userProfile.height;
+                const imc = (peso / ((altura/100)*(altura/100))).toFixed(1);
+
+                let intensidade = "Foco em progressão de força e resistência.";
+                let recomendacao = "4 séries de cada exercício com 60s de descanso.";
+
+                if (imc > 25) {
+                    intensidade = "Foco em queima de gordura e adaptação articular para maior peso corporal.";
+                    recomendacao = "Priorize flexões inclinadas e agachamentos controlados.";
+                } else if (idade < 20) {
+                    intensidade = "Foco em explosão, ganho de massa muscular limpa e hipertrofia.";
+                    recomendacao = "Aumente as repetições e teste variações avançadas na barra fixa.";
+                }
+
+                content.innerHTML = `🤖 **PLANO GERADO PARA ${userProfile.nickname.toUpperCase()}**\n\n` +
+                    `📊 **Perfil:** ${idade} anos | ${peso}kg | ${altura}cm | IMC: ${imc}\n` +
+                    `💡 **Estratégia:** ${intensidade}\n\n` +
+                    `🏋️‍♂️ **Rotina Recomendada:**\n` +
+                    `1. **Flexões no Solo:** 5 séries de 10 repetições\n` +
+                    `2. **Barra Fixa / Australiana:** 5 séries de 5 repetições\n` +
+                    `3. **Abdominal Supra e Infra:** 5 séries de 20 repetições\n` +
+                    `4. **Agachamento Livre:** 5 séries de 10 repetições\n\n` +
+                    `⏱️ **Dica do Treinador:** ${recomendacao}`;
+            }, 800);
+        }
+
+        function renderExercises() {
+            var container = document.getElementById('exerciseList');
+            container.innerHTML = '';
+
+            exercises.forEach(function(ex) {
+                var card = document.createElement('div');
+                card.className = "bg-brand-card border border-white/10 rounded-2xl overflow-hidden shadow-lg";
+
+                var buttonsHTML = '';
+                for (var i = 1; i <= ex.sets; i++) {
+                    var key = `${ex.id}_set_${i}`;
+                    var isDone = completedSets[key];
+                    buttonsHTML += `
+                        <button type="button" onclick="toggleSet('${ex.id}', ${i})" id="btn_${key}" class="h-10 rounded-xl font-bold text-xs flex items-center justify-center transition-all ${
+                            isDone 
+                            ? 'bg-brand-purple text-white shadow-md shadow-brand-purple/30 border border-brand-purpleLight' 
+                            : 'bg-black/50 text-brand-textMuted border border-white/10 hover:border-brand-purple/40'
+                        }">
+                            S${i}
+                        </button>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="relative h-36 w-full overflow-hidden">
+                        <img src="${ex.img}" alt="${ex.name}" class="w-full h-full object-cover object-center">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-brand-card/40 to-transparent"></div>
+                        <div class="absolute bottom-2 left-3 right-3 flex justify-between items-end">
+                            <div>
+                                <h3 class="font-display font-extrabold text-lg text-white leading-snug">${ex.name}</h3>
+                                <p class="text-xs font-semibold text-brand-purpleLight">${ex.meta}</p>
+                            </div>
+                            <button type="button" onclick="openExerciseModal('${ex.id}', false)" class="text-[10px] font-bold bg-brand-purple/30 border border-brand-purple/50 hover:bg-brand-purple text-white px-2.5 py-1.5 rounded-lg flex items-center gap-1 backdrop-blur-md">
+                                <i class="fa-solid fa-circle-play text-brand-purpleLight"></i> Como executar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-3.5 space-y-3">
+                        <p class="text-xs text-brand-textMuted leading-relaxed">
+                            <strong class="text-white">Trabalha:</strong> ${ex.targets}
+                        </p>
+                        <div class="grid grid-cols-5 gap-1.5 pt-1">
+                            ${buttonsHTML}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderStretching() {
+            var container = document.getElementById('stretchingList');
+            container.innerHTML = '';
+
+            stretching.forEach(function(st) {
+                var card = document.createElement('div');
+                card.className = "bg-brand-card border border-white/10 rounded-2xl overflow-hidden shadow-lg p-3.5 space-y-3";
+
+                card.innerHTML = `
+                    <div class="relative h-32 w-full overflow-hidden rounded-xl">
+                        <img src="${st.img}" alt="${st.name}" class="w-full h-full object-cover object-center">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-2 left-3 right-3 flex justify-between items-end">
+                            <div>
+                                <h3 class="font-display font-extrabold text-sm text-white leading-snug">${st.name}</h3>
+                                <p class="text-[11px] font-semibold text-emerald-400">Tempo: ${st.duration}</p>
+                            </div>
+                            <button type="button" onclick="openExerciseModal('${st.id}', true)" class="text-[10px] font-bold bg-emerald-600/60 border border-emerald-500/50 hover:bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg flex items-center gap-1 backdrop-blur-md">
+                                <i class="fa-solid fa-circle-play text-emerald-300"></i> Ver Vídeo
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-xs text-brand-textMuted leading-relaxed">
+                        <strong class="text-white">Foco:</strong> ${st.targets}
+                    </p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function toggleSet(exerciseId, setNum) {
+            var key = `${exerciseId}_set_${setNum}`;
+            completedSets[key] = !completedSets[key];
+
+            var btn = document.getElementById(`btn_${key}`);
+            if (completedSets[key]) {
+                btn.className = "h-10 rounded-xl font-bold text-xs flex items-center justify-center transition-all bg-brand-purple text-white shadow-md shadow-brand-purple/30 border border-brand-purpleLight";
+                startRestTimer();
+            } else {
+                btn.className = "h-10 rounded-xl font-bold text-xs flex items-center justify-center transition-all bg-black/50 text-brand-textMuted border border-white/10 hover:border-brand-purple/40";
+            }
+
+            updateProgress();
+            syncDataToCloud();
+        }
+
+        function openExerciseModal(id, isStretch) {
+            var item = isStretch ? stretching.find(s => s.id === id) : exercises.find(e => e.id === id);
+            if (!item) return;
+
+            document.getElementById('modalExerciseTitle').textContent = item.name;
+            document.getElementById('modalVideoFrame').src = item.videoUrl;
+
+            var stepsList = document.getElementById('modalStepsList');
+            stepsList.innerHTML = '';
+            item.steps.forEach(function(step) {
+                var li = document.createElement('li');
+                li.textContent = step;
+                stepsList.appendChild(li);
+            });
+
+            document.getElementById('exerciseModal').classList.remove('hidden');
+        }
+
+        function closeExerciseModal() {
+            document.getElementById('exerciseModal').classList.add('hidden');
+            document.getElementById('modalVideoFrame').src = '';
+        }
+
+        function startRestTimer() {
+            clearInterval(timerInterval);
+            timerTimeLeft = 60;
+            var timerContainer = document.getElementById('timerContainer');
+            var timerDisplay = document.getElementById('timerDisplay');
+
+            timerContainer.classList.remove('hidden');
+            timerDisplay.textContent = "01:00";
+
+            timerInterval = setInterval(function() {
+                timerTimeLeft--;
+                var mins = String(Math.floor(timerTimeLeft / 60)).padStart(2, '0');
+                var secs = String(timerTimeLeft % 60).padStart(2, '0');
+                timerDisplay.textContent = `${mins}:${secs}`;
+
+                if (timerTimeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('beepSound').play().catch(function(){});
+                    setTimeout(function() {
+                        timerContainer.classList.add('hidden');
+                    }, 1000);
+                }
+            }, 1000);
+        }
+
+        function skipTimer() {
+            clearInterval(timerInterval);
+            document.getElementById('timerContainer').classList.add('hidden');
+        }
+
+        function updateProgress() {
+            var totalSets = 0;
+            exercises.forEach(function(ex) { totalSets += ex.sets; });
+
+            if (totalSets === 0) {
+                document.getElementById('progressBar').style.width = '0%';
+                document.getElementById('progressText').textContent = '0%';
+                return;
+            }
+
+            var doneCount = Object.values(completedSets).filter(Boolean).length;
+            var percent = Math.round((doneCount / totalSets) * 100);
+
+            document.getElementById('progressBar').style.width = `${Math.min(100, percent)}%`;
+            document.getElementById('progressText').textContent = `${Math.min(100, percent)}%`;
+        }
+
+        function addWater(amount) {
+            waterMl = Math.max(0, waterMl + amount);
+            updateWaterDisplay();
+            syncDataToCloud();
+        }
+
+        function updateWaterDisplay() {
+            document.getElementById('waterCount').textContent = `${waterMl} ml`;
+        }
+
+        function resetWorkout() {
+            if (confirm("Tem certeza que deseja resetar os checks deste treino?")) {
+                completedSets = {};
+                renderExercises();
+                updateProgress();
+                syncDataToCloud();
+            }
+        }
+
+        function finishWorkout() {
+            var totalSets = 0;
+            exercises.forEach(function(ex) { totalSets += ex.sets; });
+
+            var doneCount = Object.values(completedSets).filter(Boolean).length;
+            var percent = totalSets > 0 ? Math.round((doneCount / totalSets) * 100) : 0;
+
+            if (doneCount === 0) {
+                alert("Marque ao menos uma série antes de salvar o treino!");
+                return;
+            }
+
+            var now = new Date();
+            var dateStr = now.toLocaleDateString('pt-PT', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            var timeStr = now.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+
+            var record = {
+                id: Date.now(),
+                date: dateStr,
+                time: timeStr,
+                percent: percent,
+                doneSets: doneCount,
+                totalSets: totalSets,
+                water: waterMl,
+                note: ''
+            };
+
+            workoutHistory.unshift(record);
+            renderHistory();
+            syncDataToCloud();
+            switchTab('progress');
+            alert("Treino salvo com sucesso na nuvem!");
+        }
+
+        function renderHistory() {
+            var container = document.getElementById('historyList');
+            document.getElementById('historyCount').textContent = `${workoutHistory.length} treinos salvos`;
+
+            if (workoutHistory.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-brand-card border border-white/5 rounded-2xl p-6 text-center text-brand-textMuted">
+                        <i class="fa-solid fa-calendar-xmark text-2xl mb-2 text-brand-purple"></i>
+                        <p class="text-xs">Nenhum treino salvo ainda. Conclua o seu treino na aba principal!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '';
+            workoutHistory.forEach(function(item) {
+                var card = document.createElement('div');
+                card.className = "bg-brand-card border border-white/10 rounded-2xl p-4 space-y-2";
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs font-bold text-brand-purpleLight">${item.date}</span>
+                            <span class="text-[10px] text-brand-textMuted">${item.time}</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-purple/20 text-brand-purple border border-brand-purple/30">
+                                ${item.percent}% Concluído
+                            </span>
+                            <button type="button" onclick="deleteHistory(${item.id})" class="text-brand-textMuted hover:text-red-400 text-xs">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 text-xs text-brand-textMuted pt-1">
+                        <div>Séries: <strong class="text-white">${item.doneSets}/${item.totalSets}</strong></div>
+                        <div>Água: <strong class="text-blue-400">${item.water} ml</strong></div>
+                    </div>
+
+                    ${item.note ? `
+                        <div class="bg-black/40 p-2 rounded-xl text-xs text-gray-300 border border-white/5 mt-2">
+                            <i class="fa-solid fa-note-sticky text-brand-purple text-[10px] mr-1"></i> ${item.note}
+                        </div>
+                    ` : ''}
+
+                    <button type="button" onclick="editNote(${item.id})" class="text-[10px] text-brand-purpleLight flex items-center gap-1 mt-1 font-semibold">
+                        <i class="fa-solid fa-pen"></i> ${item.note ? 'Editar Anotação' : '+ Adicionar Anotação'}
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function editNote(id) {
+            var item = workoutHistory.find(function(h) { return h.id === id; });
+            if (!item) return;
+
+            var newNote = prompt("Adicione observações para este treino:", item.note || "");
+            if (newNote !== null) {
+                item.note = newNote.trim();
+                renderHistory();
+                syncDataToCloud();
+            }
+        }
+
+        function deleteHistory(id) {
+            if (confirm("Apagar este registo do histórico?")) {
+                workoutHistory = workoutHistory.filter(function(h) { return h.id !== id; });
+                renderHistory();
+                syncDataToCloud();
+            }
+        }
+
+        function switchTab(tab) {
+            var workoutSection = document.getElementById('tabWorkout');
+            var stretchingSection = document.getElementById('tabStretching');
+            var focusSection = document.getElementById('tabFocus');
+            var progressSection = document.getElementById('tabProgress');
+            
+            var navWorkout = document.getElementById('navWorkout');
+            var navStretching = document.getElementById('navStretching');
+            var navFocus = document.getElementById('navFocus');
+            var navProgress = document.getElementById('navProgress');
+
+            workoutSection.classList.add('hidden');
+            stretchingSection.classList.add('hidden');
+            focusSection.classList.add('hidden');
+            progressSection.classList.add('hidden');
+
+            navWorkout.className = "flex flex-col items-center space-y-1 text-brand-textMuted";
+            navStretching.className = "flex flex-col items-center space-y-1 text-brand-textMuted";
+            navFocus.className = "flex flex-col items-center space-y-1 text-brand-textMuted";
+            navProgress.className = "flex flex-col items-center space-y-1 text-brand-textMuted";
+
+            if (tab === 'workout') {
+                workoutSection.classList.remove('hidden');
+                navWorkout.className = "flex flex-col items-center space-y-1 text-brand-purple";
+            } else if (tab === 'stretching') {
+                stretchingSection.classList.remove('hidden');
+                navStretching.className = "flex flex-col items-center space-y-1 text-brand-purple";
+            } else if (tab === 'focus') {
+                focusSection.classList.remove('hidden');
+                navFocus.className = "flex flex-col items-center space-y-1 text-emerald-400";
+            } else if (tab === 'progress') {
+                progressSection.classList.remove('hidden');
+                navProgress.className = "flex flex-col items-center space-y-1 text-brand-purple";
+            }
+        }
+    </script>
 </body>
 </html>
